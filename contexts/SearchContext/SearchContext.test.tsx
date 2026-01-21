@@ -1,6 +1,6 @@
 import { screen, render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useDebounce, useSearchAPI } from '@/contexts/SearchContext/hooks';
+import { useSearchAPI } from '@/contexts/SearchContext/hooks';
 import { SearchProvider, useSearch } from './SearchContext';
 
 
@@ -9,8 +9,7 @@ jest.mock('./hooks', () => ({
     data: null,
     error: null,
     pending: false
-  }),
-  useDebounce: jest.fn().mockReturnValue('pikachu')
+  })
 }));
 
 describe('SearchContext', () => {
@@ -55,23 +54,13 @@ describe('useSearch', () => {
     expect(screen.getByTestId('data')).toHaveTextContent('null')
   })
 
-  it('call debouncedQuery when updateQuery is called', async () => {
+  it('should call updateQuery with the given query value', async () => {
     setup()
 
     const button = screen.getByRole('button')
     await userEvent.click(button)
 
-    expect(useDebounce).toHaveBeenCalledTimes(2);
-    expect(useDebounce).toHaveBeenNthCalledWith(1, '', 500);
-    expect(useDebounce).toHaveBeenNthCalledWith(2, 'pikachu', 500);
-  })
-
-  it('should call updateQuery with the debounced value', async () => {
-    (useDebounce as jest.Mock).mockReturnValue('debounced')
-    setup()
-
-    expect(useSearchAPI).toHaveBeenCalledTimes(1);
-    expect(useSearchAPI).toHaveBeenCalledWith('debounced');
+    expect(useSearchAPI).toHaveBeenCalledWith('pikachu');
   })
 
   it('should return the expected values after updateQuery is called', async () => {

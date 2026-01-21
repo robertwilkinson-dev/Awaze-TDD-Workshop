@@ -1,7 +1,7 @@
 'use client'
 import { createContext, FC, PropsWithChildren, useContext, useState } from 'react';
 import { UseSearch } from '@/contexts/SearchContext/types';
-import { useDebounce, useSearchAPI } from './hooks';
+import { useSearchAPI } from './hooks';
 
 const SearchContext = createContext<UseSearch>({
   data: null,
@@ -12,8 +12,7 @@ const SearchContext = createContext<UseSearch>({
 
 export const SearchProvider: FC<PropsWithChildren> = ({ children }) => {
   const [query, setQuery] = useState<string>('')
-  const debouncedQuery = useDebounce(query, 500)
-  const { data, pending, error } = useSearchAPI(debouncedQuery)
+  const { data, pending, error } = useSearchAPI(query)
 
   const updateQuery = (newQuery: string) => {
     setQuery(newQuery)

@@ -2,6 +2,13 @@ import { render, screen } from '@testing-library/react'
 import { HomePageView } from './HomePage.view';
 import { HomePageViewProps } from './types';
 
+jest.mock('../SearchResults/SearchResults', () => ({
+  SearchResults: jest.fn().mockReturnValue(<div data-testid="search-results">SearchResults</div>)
+}))
+jest.mock('../Search/Search.controller', () => ({
+  SearchController: jest.fn().mockReturnValue(<div data-testid="search">Search</div>)
+}))
+
 const setup = (props: HomePageViewProps) => {
   render(<HomePageView {...props} />)
 }
